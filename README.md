@@ -1,5 +1,12 @@
 # Workplace Operations Command Center
 
+[Operations Management Portfolio — featured projects](https://github.com/StiliIlist/vendor-scaled-operations-lab-Select-Public./blob/main/PORTFOLIO.md)
+
+**Project type:** Independent browser-based management prototype; fictional data.
+
+**Quick review:** [Application source](index.html) · Browser acceptance and GitHub Pages availability must be checked before claiming a working public demo.
+
+
 **Public interactive portfolio application** — management dashboard, fictional budget challenge, vendor operations, staffing, hospitality, events, and executive analytics.
 
 Open `index.html` or enable GitHub Pages from `main` / `(root)`.
