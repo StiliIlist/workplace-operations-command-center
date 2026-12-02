@@ -152,3 +152,6 @@ A GitHub Actions workflow at `.github/workflows/browser-qa.yml` runs Playwright 
 **Worked example (illustrative):** With monthly plan $10,000, observed actual/plan ratio 1.05 and inflation 3%, projected spending before extra costs is $10,815. MAE averages absolute forecast errors; WAPE divides total absolute error by total absolute actuals. A snapshot must precede the evaluation period to avoid look-ahead bias.
 
 **Acceptance:** Run the existing smoke test in a configured Playwright environment and inspect the generated files, not just their extensions. Separately reconcile budget totals, test invalid inputs and local persistence. A smoke pass alone does not establish financial correctness. GitHub Pages deployment is not verified here.
+
+## Verified browser smoke QA
+GitHub Actions [run 46786291662](https://github.com/StiliIlist/workplace-operations-command-center/actions/runs/46786291662) completed successfully at source revision `19275af39b957b60319fc5f6fe3127ed4fe207fc`. The Playwright smoke job passed navigation, scenario, forecast, snapshot and download checks. These checks do not certify full financial correctness, accessibility or public Pages deployment.
