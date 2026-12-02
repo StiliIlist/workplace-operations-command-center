@@ -34,7 +34,7 @@ Open `index.html` in any modern browser. It uses local CSS and JS and no network
 - All changes stay in your browser via localStorage; no authentication, audit trail, live collaboration, or real vendor data.
 
 ## GitHub Pages
-Publish repository `/` or copy this folder's files to a GitHub Pages source directory. The `index.html` relies on adjacent `app.js` and `styles.css`.
+Publish repository `/` or copy this folder's files to a GitHub Pages source directory. The current main-branch `index.html` is self-contained; verify deployment separately.
 
 ## Future phases
 2. Team supervision/coaching. 3. Employee experience/hospitality. 4. Event operations. 5. Integrated executive analytics and controlled record relationships.
@@ -80,7 +80,7 @@ Executive overview integrates rules-derived risk flags from annual budget modeli
 - Corrected expired insurance / contracts severity detection to case-insensitive matching.
 - Static validation: 153 HTML identifiers checked against 143 JavaScript static references, zero missing, JavaScript syntax passes.
 - Interactive Chromium testing was blocked by this runtime's administrator navigation policy; browser acceptance testing and GitHub Pages setup remain pending.
-- `workplace-operations-v3/index.html` is the canonical all-in-one app; all data is simulated.
+- The current branch-root `index.html` is the canonical all-in-one app; all data is simulated.
 
 
 ## Fictional-data and non-affiliation disclaimer
@@ -140,3 +140,15 @@ Static source checks found no duplicated literal HTML IDs and no missing IDs amo
 ## Automated browser acceptance QA
 
 A GitHub Actions workflow at `.github/workflows/browser-qa.yml` runs Playwright Chromium smoke checks on pushes to `main` and can be started manually from Actions. The checks cover landing navigation, budget challenge calculations, forecast rendering and CSV download, forecast snapshot/accuracy display, and report PDF/CSV downloads, plus uncaught browser errors. Inspect the latest Actions run before considering them passed. The workflow does not enable GitHub Pages; the public URL and complete financial correctness still require independent validation.
+
+
+## Reviewer guide and file map (current main branch)
+
+- [index.html](index.html): self-contained browser application and primary demo source.
+- [tests/browser-smoke.mjs](tests/browser-smoke.mjs): Playwright tests for navigation, the $9,000 supplies intervention, forecast rendering/recalculation, snapshots, CSV/PDF download and uncaught page errors.
+- [.github/workflows/browser-qa.yml](.github/workflows/browser-qa.yml): automated test workflow; inspect Actions for actual run results.
+- [ROADMAP.md](ROADMAP.md): planned improvements; [COMMUNITY.md](COMMUNITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md): participation guidance.
+
+**Worked example (illustrative):** With monthly plan $10,000, observed actual/plan ratio 1.05 and inflation 3%, projected spending before extra costs is $10,815. MAE averages absolute forecast errors; WAPE divides total absolute error by total absolute actuals. A snapshot must precede the evaluation period to avoid look-ahead bias.
+
+**Acceptance:** Run the existing smoke test in a configured Playwright environment and inspect the generated files, not just their extensions. Separately reconcile budget totals, test invalid inputs and local persistence. A smoke pass alone does not establish financial correctness. GitHub Pages deployment is not verified here.
