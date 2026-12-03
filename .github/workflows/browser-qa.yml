@@ -18,3 +18,8 @@ jobs:
       - run: npm install --no-save playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-preview
+          path: qa-preview.png
+          if-no-files-found: error
