@@ -37,6 +37,7 @@ try{
  await page.locator('#fcCutoff').selectOption('10');
  await page.locator('#faRefresh').click();
  check((await page.locator('#faMetrics').innerText()).includes('MAE'),'Accuracy KPI display');
+await page.screenshot({path:'qa-preview.png',fullPage:true});
  await page.locator('[data-tab="reports"]').click();
  check(await page.locator('#reports').isVisible(),'Reports navigation');
  dl=page.waitForEvent('download');
