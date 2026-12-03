@@ -15,6 +15,17 @@ Open `index.html` or enable GitHub Pages from `main` / `(root)`.
 
 **Independent workplace services portfolio case study, with simulated data only.** Not affiliated with potential employers. No performance or financial results are claimed as actual employment outcomes.
 
+## Management case brief
+**Situation / task:** Prioritize resources and forecast operating spend while protecting service delivery.
+
+**Analysis / solution:** Scenario-based budgeting, procurement, service KPIs and rolling forecast snapshots.
+
+**Recommendation / illustrative result:** Use observed actuals only through the selected cutoff; compare forecast MAE/WAPE against later observations.
+
+**Validation and lessons:** Existing browser smoke tests cover intervention, forecast and exports; financial correctness and public deployment remain separate checks.
+
+[Continuous improvement history](IMPROVEMENT_LOG.md)
+
 ## Modules
 - Facilities budgeting: FY2026 illustrated operating plan, month/category variance, scenario modeling, CSV export.
 - Vendor performance: weighted quality, timeliness, responsiveness and cost metrics; intervention categories.
