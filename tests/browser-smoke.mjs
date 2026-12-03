@@ -20,8 +20,15 @@ try{
  await page.locator('[data-tab="forecast"]').click();
  check(await page.locator('#forecast').isVisible(),'Forecast navigation');
  check((await page.locator('#fcChart svg').count())>0,'Forecast chart renders');
+ const initialForecast=await page.evaluate(()=>forecastData());
  await page.locator('#fcInflation').fill('7');
  check((await page.locator('#fcMetrics').innerText()).length>20,'Forecast recalculates');
+ const revisedForecast=await page.evaluate(()=>forecastData());
+ check(revisedForecast!==null,'Forecast state available');
+ check(revisedForecast.low<=revisedForecast.baseline && revisedForecast.baseline<=revisedForecast.high,'Scenario range ordering');
+ check(Math.abs(revisedForecast.baseline-(revisedForecast.observed+revisedForecast.rows.filter(x=>!x.recorded).reduce((a,x)=>a+x.baseline,0)))<0.01,'Annual forecast reconciliation');
+ check(initialForecast!==null && revisedForecast.observed===initialForecast.observed,'Inflation does not alter observed actuals');
+ check(revisedForecast.rows.filter(x=>x.recorded).every(x=>x.actual===x.baseline),'Observed months preserved');
  let dl=page.waitForEvent('download');
  await page.locator('#fcExport').click();
  check((await dl).suggestedFilename().endsWith('.csv'),'Forecast CSV download');
